@@ -53,6 +53,7 @@ func main() {
 	}
 
 	numLo, numHi := 0, 0
+	fmt.Println("max pr len")
 	for i := 0; i < 1000; i++ {
 		pq = append(pq, QueueItem{
 			Process: func() (int, int) { return modules["button"].Process(Lo, "main") },
@@ -142,6 +143,9 @@ func GetPulseID() int {
 	return nextPulseID
 }
 
+// Note: The priority queue must be stable!
+// If adding a, b, c with the same priority, they must be popped in the same order.
+// It has a max length of ~100 so just stablesorting it on every push is fine.
 var pq []QueueItem
 
 func FixPQ() {
