@@ -1,0 +1,5 @@
+# Render the circuit to SVG and open it
+dot:
+    python3 generate_dot.py > circuit.dot
+    dot -Tsvg circuit.dot -o circuit.svg
+    open circuit.svg
