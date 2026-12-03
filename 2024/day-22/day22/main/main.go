@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/roessland/advent-of-code/2024/day-21/day21"
+	"github.com/roessland/advent-of-code/2024/day-22/day22"
 )
 
 func main() {
@@ -21,7 +21,7 @@ func main() {
 	//
 
 	t0 := time.Now()
-	a, b := day21.Part12("input-ex1.txt")
+	a, b := day22.Part12("input.txt")
 	// a, b := day18.Part12("input-ex1.txt", 6+1, 12)
 	fmt.Println("Part 1:", a)
 	fmt.Println("Part 2:", b)
