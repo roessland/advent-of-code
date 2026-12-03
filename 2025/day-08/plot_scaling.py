@@ -22,7 +22,7 @@ for line in out.splitlines():
         runs[(version, part)][int(n)].append(float(ns))
 
 fig, ax = plt.subplots(figsize=(9, 6))
-color = {"day08": "tab:red", "day08aisimple": "tab:orange", "day08ai": "tab:blue", "day08aisimd": "tab:green"}
+color = {"day08": "tab:red", "day08aisimple": "tab:orange", "day08ai": "tab:blue", "day08aisimd": "tab:green", "day08aiopt": "tab:purple"}
 marker = {"part1": "o", "part2": "s"}
 for (version, part), by_n in sorted(runs.items()):
     ns = sorted(by_n)

@@ -14,6 +14,7 @@ SIMPLE = "day08aisimple/day08aisimple.go"
 IMPLS = {
     "day08": ["day08/day08.go"],
     "day08aisimple": [SIMPLE],
+    "day08aiopt": ["day08aiopt/day08aiopt.go"],
     "day08ai": ["day08ai/day08ai.go", SIMPLE],
     "day08aisimd": ["day08aisimd/day08aisimd.go", SIMPLE],
 }
