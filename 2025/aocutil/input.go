@@ -109,6 +109,15 @@ func ReadLines(filename string) []string {
 	return strings.Split(strings.TrimSuffix(string(f), "\n"), "\n")
 }
 
+func FSReadLines(dirFS fs.FS, filename string) []string {
+	dirFS_ := unwrapReadFileFS(dirFS)
+	f, err := dirFS_.ReadFile(filename)
+	if err != nil {
+		panic(fmt.Errorf("failed to read file: %w", err))
+	}
+	return strings.Split(strings.TrimSuffix(string(f), "\n"), "\n")
+}
+
 // ReadLinesAsBytes is the same as ReadLines but returns [][]byte instead of []string.
 func ReadLinesAsBytes(filename string) [][]byte {
 	f, err := os.ReadFile(filename)
