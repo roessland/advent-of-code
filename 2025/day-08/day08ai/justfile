@@ -1,0 +1,15 @@
+# Run the tests, which compare day08ai with day08 on random inputs
+test:
+    go test .
+
+# Run all benchmarks
+bench:
+    go test -run '^$' -bench . -benchmem .
+
+# Run the benchmarks on the puzzle input only
+bench-input:
+    go test -run '^$' -bench '^Benchmark(Baseline)?Part' -benchmem -count 5 .
+
+# Run the benchmarks on random inputs of increasing size
+bench-scaling:
+    go test -run '^$' -bench '^BenchmarkScaling' .

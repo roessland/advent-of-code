@@ -1,0 +1,12 @@
+set export
+
+GOEXPERIMENT := "simd"
+
+# Run the fixed problems and the seed corpus
+test:
+    go test .
+
+# Fuzz every fast implementation against the oracle. Run this now and then.
+fuzz time="5m":
+    go test . -run '^$' -fuzz '^FuzzImplementationsAgree$' -fuzztime {{time}}
+    go test . -run '^$' -fuzz '^FuzzLargerProblems$' -fuzztime {{time}}
