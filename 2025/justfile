@@ -1,0 +1,13 @@
+#!/usr/bin/env just --justfile
+
+# Initialize a new day with scaffolding
+init day:
+    go run scripts/scaffold.go {{ day }}
+
+# Download puzzle input for a day
+download day:
+    go run scripts/download.go {{ day }}
+
+# Authenticate with Advent of Code
+login:
+    go run scripts/login.go
