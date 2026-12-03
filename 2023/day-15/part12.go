@@ -31,6 +31,7 @@ func part1() {
 func part2() {
 	input := aocutil.ReadFile("input-ex1.txt")
 	boxes := map[byte][]string{}
+	_ = boxes // TODO: part 2 is unfinished
 	sum := 0
 	for _, str := range strings.Split(input, ",") {
 		hash := HASH(str)
