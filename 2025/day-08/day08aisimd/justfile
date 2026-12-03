@@ -6,14 +6,6 @@ GOEXPERIMENT := "simd"
 test:
     go test .
 
-# Run all benchmarks
+# Time the grid search of Part 2 alone
 bench:
     go test -run '^$' -bench . -benchmem .
-
-# Run the benchmarks on the puzzle input only
-bench-input:
-    go test -run '^$' -bench '^BenchmarkPuzzleInput' -benchmem -count 5 .
-
-# Run the benchmarks on random inputs of increasing size
-bench-scaling:
-    go test -run '^$' -bench '^BenchmarkScaling' .

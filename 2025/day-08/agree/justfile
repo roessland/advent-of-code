@@ -10,3 +10,11 @@ test:
 fuzz time="5m":
     go test . -run '^$' -fuzz '^FuzzImplementationsAgree$' -fuzztime {{time}}
     go test . -run '^$' -fuzz '^FuzzLargerProblems$' -fuzztime {{time}}
+
+# Time every implementation on the puzzle input
+bench-input:
+    go test -run '^$' -bench '^BenchmarkPuzzleInput' -benchmem -count 5 .
+
+# Time every implementation on uniform random inputs of increasing size
+bench-scaling:
+    go test -run '^$' -bench '^BenchmarkScaling' .
